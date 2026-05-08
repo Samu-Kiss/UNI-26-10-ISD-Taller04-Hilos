@@ -1,45 +1,54 @@
-==================
-/** CLIENTE TCP	**/
-==================
+
+/*
+ * ==================
+ * CLIENTE TCP
+ * ==================
+ */
+
+import java.io.BufferedReader;
+import java.io.DataOutputStream;
+import java.io.InputStreamReader;
+import java.net.InetAddress;
+import java.net.Socket;
+
 public class cliTCPsocket {
-   public static void main(String argv[]) {
+    public static void main(String argv[]) {
 
-      if (argv.length == 0) {
-         System.err.println("JAVA cliTCPsocket <<SERVIDOR>>");
-         System.exit(1);
-      }
+        if (argv.length == 0) {
+            System.err.println("JAVA cliTCPsocket <<SERVIDOR>>");
+            System.exit(1);
+        }
 
-      BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
 
-      System.out.println("Prueba de sockets TCP (CLIENTE)");
-      
-      Socket socket;
-      InetAddress address;
-      byte[] mensaje_bytes = new byte[256];
-      String mensaje="";
+        System.out.println("Prueba de sockets TCP (CLIENTE)");
 
-      try {
-         System.out.print("Capturando direccion de host... ");
-         address=InetAddress.getByName(argv[0]);
-         System.out.println("ok");
+        Socket socket;
+        InetAddress address;
+        byte[] mensaje_bytes = new byte[256];
+        String mensaje = "";
 
-         System.out.print("Creando socket... ");
-         socket = new Socket(address,6001);
-         System.out.println("ok");
+        try {
+            System.out.print("Capturando direccion de host... ");
+            address = InetAddress.getByName(argv[0]);
+            System.out.println("ok");
 
-         DataOutputStream out =
-            new DataOutputStream(socket.getOutputStream());
+            System.out.print("Creando socket... ");
+            socket = new Socket(address, 6001);
+            System.out.println("ok");
 
-         System.out.println("Introduce mensajes a enviar:");
+            DataOutputStream out =
+                    new DataOutputStream(socket.getOutputStream());
 
-         do {
-            mensaje = in.readLine();
-            out.writeUTF(mensaje);
-         } while (!mensaje.startsWith("fin"));
-      }
-      catch (Exception e) {
-         System.err.println(e.getMessage());
-         System.exit(1);
-      }
-   }
+            System.out.println("Introduce mensajes a enviar:");
+
+            do {
+                mensaje = in.readLine();
+                out.writeUTF(mensaje);
+            } while (!mensaje.startsWith("fin"));
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+            System.exit(1);
+        }
+    }
 }
